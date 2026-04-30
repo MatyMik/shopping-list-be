@@ -26,5 +26,15 @@ class FlywayMigrationStartupTest {
 			.doesNotThrowAnyException();
 		assertThatCode(() -> jdbcTemplate.queryForObject("select count(*) from shopping_list_items", Integer.class))
 			.doesNotThrowAnyException();
+		assertThatCode(() -> jdbcTemplate.queryForObject("select count(*) from users", Integer.class))
+			.doesNotThrowAnyException();
+		assertThatCode(() -> jdbcTemplate.queryForObject("select count(created_by) from users", Integer.class))
+			.doesNotThrowAnyException();
+		assertThatCode(() -> jdbcTemplate.queryForObject("select count(updated_by) from users", Integer.class))
+			.doesNotThrowAnyException();
+		assertThatCode(() -> jdbcTemplate.queryForObject("select count(created_at) from shopping_lists", Integer.class))
+			.doesNotThrowAnyException();
+		assertThatCode(() -> jdbcTemplate.queryForObject("select count(updated_at) from shopping_list_items", Integer.class))
+			.doesNotThrowAnyException();
 	}
 }
