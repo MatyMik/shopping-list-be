@@ -1,4 +1,4 @@
-package com.shoppinglist;
+package com.shoppinglist.config;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
 

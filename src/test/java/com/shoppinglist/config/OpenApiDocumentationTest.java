@@ -1,4 +1,4 @@
-package com.shoppinglist;
+package com.shoppinglist.config;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -13,7 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@ActiveProfiles({"test", "dev"})
+@ActiveProfiles("test")
 class OpenApiDocumentationTest {
 
 	@Autowired
