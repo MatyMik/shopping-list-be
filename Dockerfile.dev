@@ -1,0 +1,19 @@
+FROM gradle:8.14-jdk21
+WORKDIR /app
+
+# Copy gradle files
+COPY build.gradle.kts settings.gradle.kts gradlew gradlew.bat ./
+COPY gradle ./gradle
+
+# Make gradlew executable
+RUN chmod +x gradlew
+
+# Copy source code
+COPY src ./src
+
+# Run with DevTools enabled
+ENV SPRING_DEVTOOLS_RESTART_ENABLED=true
+EXPOSE 8080
+
+ENTRYPOINT ["./gradlew", "bootRun"]
+

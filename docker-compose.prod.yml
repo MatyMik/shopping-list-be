@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shopping-list-backend
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: shopping_list
+      DB_USERNAME: shopping_list
+      DB_PASSWORD: shopping_list
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  postgres:
+    image: postgres:16
+    container_name: shopping-list-postgres
+    environment:
+      POSTGRES_DB: shopping_list
+      POSTGRES_USER: shopping_list
+      POSTGRES_PASSWORD: shopping_list
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopping_list -d shopping_list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:
+
